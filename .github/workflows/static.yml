@@ -31,6 +31,17 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      # Turns data/portfolios.xlsx into data/portfolios.json, the small ready-made data file the dashboard
+      # downloads instead of the Excel file. If this step fails, the site is still published and the
+      # dashboard simply reads the Excel file itself.
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+        continue-on-error: true
+      - name: Prepare the dashboard data from data/portfolios.xlsx
+        run: node tools/build-data.mjs
+        continue-on-error: true
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
